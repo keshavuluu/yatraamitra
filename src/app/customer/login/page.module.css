@@ -1,0 +1,142 @@
+.page {
+  display: grid;
+  min-height: 65vh;
+  place-items: center;
+  padding: 4rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(196, 224, 246, .55), transparent 34%),
+    linear-gradient(135deg, #f8fbff 0%, #edf5fc 52%, #f7fbff 100%);
+  color: #173a5d;
+}
+
+.card {
+  width: min(460px, 100%);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid #dfeaf3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 22px 65px rgba(27, 67, 104, .12);
+}
+
+.eyebrow {
+  margin: 0 0 .45rem;
+  color: #4a84b2;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.card h1 {
+  margin: 0;
+  color: #14365d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.intro {
+  margin: .55rem 0 1.5rem;
+  color: #71859a;
+  font-size: .88rem;
+  line-height: 1.65;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .3rem;
+  padding: .3rem;
+  border: 1px solid #e3edf5;
+  border-radius: 10px;
+  background: #f5f9fc;
+}
+
+.tabs button {
+  min-height: 40px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #71869a;
+  cursor: pointer;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.tabs .activeTab {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(32, 71, 108, .1);
+  color: #1d5686;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.25rem;
+}
+
+.form label {
+  display: grid;
+  gap: .45rem;
+  color: #355572;
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.form label small {
+  color: #8193a3;
+  font-weight: 400;
+}
+
+.form input {
+  width: 100%;
+  min-height: 47px;
+  padding: .7rem .8rem;
+  border: 1px solid #d8e4ee;
+  border-radius: 9px;
+  outline: 0;
+  color: #24415e;
+  font: inherit;
+  font-size: .88rem;
+}
+
+.form input:focus {
+  border-color: #79a9cd;
+  box-shadow: 0 0 0 3px rgba(83, 142, 187, .13);
+}
+
+.submitButton {
+  min-height: 48px;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #143b65, #2e6f9f);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.submitButton:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+
+.error,
+.notice {
+  margin: 0;
+  padding: .7rem .8rem;
+  border-radius: 8px;
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.error {
+  background: #fff2f3;
+  color: #bd3344;
+}
+
+.notice {
+  background: #f1f8fd;
+  color: #38678d;
+}

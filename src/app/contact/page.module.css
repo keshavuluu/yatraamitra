@@ -1,0 +1,159 @@
+.travelArt {
+  position: relative;
+  display: grid;
+  min-height: 390px;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #e1edf6;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, .98) 0 16%, transparent 58%),
+    linear-gradient(145deg, #f3f9fe, #e5f1fa);
+}
+
+.globe {
+  position: relative;
+  width: min(58vw, 235px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .95);
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 49.5%, rgba(255, 255, 255, .6) 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, rgba(255, 255, 255, .5) 50%, transparent 50.5%),
+    radial-gradient(circle at 35% 30%, #a9d2ec, #5f9dca 65%, #3c78a9);
+  box-shadow: inset -18px -8px 32px rgba(20, 54, 93, .2), 0 25px 55px rgba(40, 100, 145, .2);
+  animation: globeFloat 6s ease-in-out infinite;
+}
+
+.globe::before,
+.globe::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 255, 255, .4);
+  border-radius: 50%;
+  content: "";
+}
+
+.globe::before {
+  inset: 0 24%;
+}
+
+.globe::after {
+  inset: 24% 0;
+}
+
+.landOne,
+.landTwo {
+  position: absolute;
+  display: block;
+  background: #d9edf7;
+  filter: drop-shadow(0 2px 2px rgba(21, 67, 103, .12));
+}
+
+.landOne {
+  top: 24%;
+  left: 23%;
+  width: 27%;
+  height: 38%;
+  border-radius: 64% 30% 56% 40% / 28% 42% 60% 66%;
+  transform: rotate(22deg);
+}
+
+.landTwo {
+  top: 35%;
+  right: 20%;
+  width: 29%;
+  height: 35%;
+  border-radius: 35% 58% 42% 64% / 50% 32% 62% 44%;
+  transform: rotate(-18deg);
+}
+
+.orbit {
+  position: absolute;
+  width: 77%;
+  height: 39%;
+  border: 1px solid rgba(63, 125, 171, .26);
+  border-radius: 50%;
+  transform: rotate(-22deg);
+}
+
+.route {
+  position: absolute;
+  width: 80%;
+  height: 42%;
+  border-top: 1px dashed rgba(41, 104, 151, .48);
+  border-radius: 50%;
+  transform: rotate(-25deg);
+  animation: routeDrift 7s ease-in-out infinite;
+}
+
+.plane {
+  position: absolute;
+  top: -1.05rem;
+  right: 17%;
+  color: #225d8b;
+  font-size: 1.6rem;
+  transform: rotate(-8deg);
+}
+
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #79b4d7;
+  box-shadow: 0 0 0 7px rgba(121, 180, 215, .12);
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkleOne {
+  top: 22%;
+  left: 20%;
+}
+
+.sparkleTwo {
+  right: 17%;
+  bottom: 25%;
+  width: 6px;
+  height: 6px;
+  animation-delay: .9s;
+}
+
+.sparkleThree {
+  top: 18%;
+  right: 30%;
+  width: 5px;
+  height: 5px;
+  animation-delay: 1.6s;
+}
+
+@keyframes globeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes routeDrift {
+  0%, 100% { transform: rotate(-25deg) translateY(0); }
+  50% { transform: rotate(-20deg) translateY(-5px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: .55; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 767px) {
+  .travelArt {
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .travelArt *,
+  .travelArt *::before,
+  .travelArt *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

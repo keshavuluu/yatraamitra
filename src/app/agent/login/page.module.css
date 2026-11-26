@@ -1,0 +1,605 @@
+.page {
+  min-height: 680px;
+  padding: 4.5rem 1.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 15%, rgba(196, 224, 246, .55), transparent 34%),
+    linear-gradient(135deg, #f8fbff 0%, #edf5fc 52%, #f7fbff 100%);
+  color: #173a5d;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.loginLayout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(390px, 470px);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 8rem);
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+.intro {
+  position: relative;
+  padding: 2rem 0;
+  animation: riseIn .7s both;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0;
+  color: #4a84b2;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 1.7rem;
+  height: 1px;
+  background: #7eafd3;
+  content: "";
+}
+
+.intro h1 {
+  margin: 1.35rem 0 1rem;
+  color: #12355b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 6vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.03;
+}
+
+.intro h1 span {
+  color: #4a84b2;
+  font-style: italic;
+}
+
+.intro > p:last-of-type {
+  max-width: 430px;
+  margin: 0;
+  color: #667e94;
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.introLine {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 220px;
+  margin-top: 2.4rem;
+  color: #4b89b9;
+}
+
+.introLine span {
+  height: 1px;
+  flex: 1;
+  background: #c2d8e9;
+}
+
+.introLine i {
+  font-size: 1rem;
+  font-style: normal;
+  animation: planeDrift 4s ease-in-out infinite;
+}
+
+.card {
+  position: relative;
+  padding: 2rem 2.15rem 1.65rem;
+  border: 1px solid rgba(218, 231, 242, .95);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 22px 65px rgba(27, 67, 104, .12);
+  animation: riseIn .8s .1s both;
+}
+
+.cardHeader {
+  text-align: center;
+}
+
+.logo {
+  width: 185px;
+  height: auto;
+  object-fit: contain;
+}
+
+.cardHeader h2 {
+  margin: 1.05rem 0 .35rem;
+  color: #14365d;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.cardHeader p {
+  margin: 0;
+  color: #71859a;
+  font-size: .84rem;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .25rem;
+  margin-top: 1.6rem;
+  padding: .3rem;
+  border: 1px solid #e3edf5;
+  border-radius: 10px;
+  background: #f5f9fc;
+}
+
+.tabs button {
+  min-height: 40px;
+  padding: .55rem .5rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #71869a;
+  cursor: pointer;
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 650;
+  transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.tabs button:hover {
+  color: #244e74;
+}
+
+.tabs .activeTab {
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(32, 71, 108, .1);
+  color: #1d5686;
+}
+
+.tabs button:focus-visible,
+.resendRow button:focus-visible,
+.eyeButton:focus-visible {
+  outline: 2px solid #70a7d0;
+  outline-offset: 2px;
+}
+
+.panel {
+  padding-top: 1.45rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: .5rem;
+  color: #355572;
+  font-size: .79rem;
+  font-weight: 650;
+}
+
+.phoneInput,
+.passwordInput {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  border: 1px solid #d8e4ee;
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.phoneInput:focus-within,
+.passwordInput:focus-within {
+  border-color: #79a9cd;
+  box-shadow: 0 0 0 3px rgba(83, 142, 187, .13);
+}
+
+.countryCode {
+  display: grid;
+  min-height: 26px;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0 .8rem;
+  border-right: 1px solid #e2eaf1;
+  color: #416b8e;
+  font-size: .86rem;
+  font-weight: 650;
+}
+
+.phoneInput input,
+.passwordInput input,
+.textInput {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #24415e;
+  font: inherit;
+  font-size: .83rem;
+}
+
+.phoneInput input {
+  padding: .75rem .8rem;
+}
+
+.phoneInput input::placeholder,
+.passwordInput input::placeholder,
+.textInput::placeholder {
+  color: #a0afbd;
+}
+
+.textInput {
+  min-height: 48px;
+  padding: .75rem .85rem;
+  border: 1px solid #d8e4ee;
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.textInput:focus {
+  border-color: #79a9cd;
+  box-shadow: 0 0 0 3px rgba(83, 142, 187, .13);
+}
+
+.passwordInput input {
+  padding: .75rem .85rem;
+}
+
+.eyeButton {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #748ba0;
+  cursor: pointer;
+}
+
+.eyeButton:hover {
+  color: #285d88;
+}
+
+.eyeButton svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.inputError,
+.inputError:focus-within {
+  border-color: #d65b69;
+}
+
+.inputError:focus-within {
+  box-shadow: 0 0 0 3px rgba(214, 91, 105, .11);
+}
+
+.error {
+  margin: .4rem 0 0;
+  color: #c43f50;
+  font-size: .74rem;
+  line-height: 1.45;
+}
+
+.primaryButton {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  margin-top: 1.1rem;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: 9px;
+  background: linear-gradient(110deg, #143b65, #2e6f9f);
+  box-shadow: 0 8px 18px rgba(30, 77, 117, .16);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.primaryButton:hover:not(:disabled) {
+  box-shadow: 0 11px 22px rgba(30, 77, 117, .23);
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.primaryButton:focus-visible {
+  outline: 3px solid #8cb8d8;
+  outline-offset: 3px;
+}
+
+.primaryButton:disabled {
+  cursor: wait;
+  opacity: .8;
+}
+
+.otpHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: 1.35rem;
+}
+
+.otpHeading .label {
+  margin: 0;
+}
+
+.sentTo {
+  color: #8a9cac;
+  font-size: .7rem;
+}
+
+.otpBoxes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .65rem;
+  margin-top: .65rem;
+}
+
+.otpBoxes input {
+  width: 100%;
+  height: 53px;
+  border: 1px solid #d6e3ee;
+  border-radius: 9px;
+  outline: 0;
+  background: #fbfdff;
+  color: #1d4d75;
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.otpBoxes input:focus {
+  border-color: #76a7ce;
+  box-shadow: 0 0 0 3px rgba(83, 142, 187, .13);
+}
+
+.otpBoxes input.otpBoxError {
+  border-color: #d65b69;
+}
+
+.resendRow {
+  min-height: 28px;
+  margin-top: .45rem;
+  text-align: right;
+}
+
+.resendRow span {
+  color: #8597a8;
+  font-size: .73rem;
+}
+
+.resendRow strong {
+  color: #587a98;
+  font-variant-numeric: tabular-nums;
+}
+
+.resendRow button {
+  padding: .25rem 0;
+  border: 0;
+  background: transparent;
+  color: #3477a8;
+  cursor: pointer;
+  font: inherit;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.notice {
+  margin: .8rem 0 0;
+  padding: .65rem .75rem;
+  border: 1px solid #d8e8f4;
+  border-radius: 8px;
+  background: #f1f8fd;
+  color: #38678d;
+  font-size: .74rem;
+  line-height: 1.55;
+}
+
+.passwordLabel {
+  margin-top: 1rem;
+}
+
+.passwordOptions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: .85rem;
+  font-size: .75rem;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: .42rem;
+  color: #627b91;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #2f6d9f;
+}
+
+.passwordOptions a,
+.registerPrompt a {
+  color: #2f6d9f;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.passwordOptions a:hover,
+.registerPrompt a:hover {
+  color: #174b77;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, .4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  margin-top: 1.3rem;
+  color: #9aabba;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.divider::before,
+.divider::after {
+  height: 1px;
+  flex: 1;
+  background: #e4ecf3;
+  content: "";
+}
+
+.registerPrompt {
+  margin: 1.05rem 0 0;
+  color: #60788d;
+  font-size: .82rem;
+  text-align: center;
+}
+
+.registerPrompt a {
+  margin-left: .2rem;
+}
+
+.support {
+  margin: 1.25rem 0 0;
+  color: #8a9baa;
+  font-size: .72rem;
+  text-align: center;
+}
+
+.support a {
+  color: #476f91;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.support a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes planeDrift {
+  0%, 100% {
+    transform: translateX(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateX(8px) rotate(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 3rem 1.25rem;
+  }
+
+  .loginLayout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    width: min(470px, 100%);
+  }
+
+  .intro {
+    padding: 0;
+    text-align: center;
+  }
+
+  .eyebrow {
+    justify-content: center;
+  }
+
+  .intro h1 {
+    margin: .8rem 0 .6rem;
+    font-size: clamp(2.55rem, 10vw, 3.5rem);
+  }
+
+  .intro > p:last-of-type {
+    margin: 0 auto;
+    font-size: .88rem;
+  }
+
+  .introLine {
+    display: none;
+  }
+
+  .card {
+    padding: 1.7rem 1.4rem 1.4rem;
+    border-radius: 18px;
+  }
+}
+
+@media (max-width: 380px) {
+  .page {
+    padding-right: .8rem;
+    padding-left: .8rem;
+  }
+
+  .card {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .tabs button {
+    font-size: .7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
