@@ -7,17 +7,21 @@ const enquirySchema = z.object({
   phone: z.string().trim().min(7).max(20),
   email: z.string().trim().email().max(254),
   destination: z.string().trim().min(2).max(120),
-  travelDate: z.string().optional().or(z.literal("")),
+  travelDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().or(z.literal("")),
   travellers: z.coerce.number().int().min(1).max(30),
   message: z.string().trim().max(1500).optional().or(z.literal(""))
 });
 
 export async function POST(request: Request) {
+  const responseHeaders = { "cache-control": "private, no-store, max-age=0" };
   try {
     const body: unknown = await request.json();
     const parsed = enquirySchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Please check the form fields and try again." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Please check the form fields and try again." },
+        { status: 400, headers: responseHeaders }
+      );
     }
 
     const data = parsed.data;

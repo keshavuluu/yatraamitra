@@ -15,7 +15,7 @@ export function AgentLoginForm() {
   const [phone, setPhone] = useState("");
   const [phoneError, setPhoneError] = useState("");
   const [otpRequested, setOtpRequested] = useState(false);
-  const [otp, setOtp] = useState(["", "", "", ""]);
+  const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [otpError, setOtpError] = useState("");
   const [otpMessage, setOtpMessage] = useState("");
   const [resendSeconds, setResendSeconds] = useState(0);
@@ -91,13 +91,13 @@ export function AgentLoginForm() {
     const digits = value.replace(/\D/g, "");
     const nextOtp = [...otp];
     if (digits.length > 1) {
-      const pastedDigits = digits.slice(0, 4 - index).split("");
+      const pastedDigits = digits.slice(0, otp.length - index).split("");
       pastedDigits.forEach((digit, offset) => {
         nextOtp[index + offset] = digit;
       });
       setOtp(nextOtp);
       setOtpError("");
-      otpInputs.current[Math.min(index + pastedDigits.length, 3)]?.focus();
+      otpInputs.current[Math.min(index + pastedDigits.length, otp.length - 1)]?.focus();
       return;
     }
 
@@ -117,12 +117,12 @@ export function AgentLoginForm() {
       otpInputs.current[index - 1]?.focus();
     }
     if (event.key === "ArrowLeft" && index > 0) otpInputs.current[index - 1]?.focus();
-    if (event.key === "ArrowRight" && index < 3) otpInputs.current[index + 1]?.focus();
+    if (event.key === "ArrowRight" && index < otp.length - 1) otpInputs.current[index + 1]?.focus();
   }
 
   async function verifyOtp() {
-    if (!/^\d{4}$/.test(otp.join(""))) {
-      setOtpError("Enter the complete 4-digit OTP.");
+    if (!/^\d{6}$/.test(otp.join(""))) {
+      setOtpError("Enter the complete 6-digit OTP.");
       setOtpMessage("");
       return;
     }
@@ -242,10 +242,10 @@ export function AgentLoginForm() {
           ) : (
             <>
               <div className={styles.otpHeading}>
-                <span className={styles.label}>Enter 4-digit OTP</span>
+                <span className={styles.label}>Enter 6-digit OTP</span>
                 <span className={styles.sentTo}>+91 {phone}</span>
               </div>
-              <div className={styles.otpBoxes} aria-label="4-digit OTP">
+              <div className={styles.otpBoxes} aria-label="6-digit OTP">
                 {otp.map((digit, index) => (
                   <input
                     key={index}

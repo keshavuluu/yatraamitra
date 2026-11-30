@@ -1,7 +1,7 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { company } from "@/config/company";
-import styles from "./page.module.css";
+import { EnquiryForm } from "@/components/EnquiryForm";
 
 export default function ContactPage() {
   return (
@@ -19,19 +19,7 @@ export default function ContactPage() {
             <p><a className="font-semibold text-[#147A55]" href={company.whatsappLink} target="_blank" rel="noreferrer">Message us on WhatsApp →</a></p>
           </div>
         </section>
-        <div className={styles.travelArt} aria-hidden="true">
-          <div className={styles.orbit} />
-          <div className={styles.globe}>
-            <span className={styles.landOne} />
-            <span className={styles.landTwo} />
-          </div>
-          <div className={styles.route}>
-            <span className={styles.plane}>✈</span>
-          </div>
-          <span className={`${styles.sparkle} ${styles.sparkleOne}`} />
-          <span className={`${styles.sparkle} ${styles.sparkleTwo}`} />
-          <span className={`${styles.sparkle} ${styles.sparkleThree}`} />
-        </div>
+        <EnquiryForm />
       </main>
       <Footer />
     </>

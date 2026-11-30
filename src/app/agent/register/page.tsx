@@ -25,7 +25,7 @@ export default function AgentRegisterPage() {
         <div className={styles.formWrap}>
           <div className={styles.privacyNote} role="note">
             <span className={styles.lockIcon} aria-hidden="true">⌑</span>
-            <p><strong>Application form preview</strong><br />This form is not connected to a submission service. Nothing you enter or select is sent, uploaded, or saved. Submitting will only clear the form.</p>
+            <p><strong>Secure application submission</strong><br />Your details and verification documents are submitted for review. Supporting documents must be no larger than 5 MB each.</p>
           </div>
           <AgentRegistrationForm />
         </div>

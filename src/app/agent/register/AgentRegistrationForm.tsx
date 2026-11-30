@@ -7,15 +7,34 @@ const proofTypes = "image/*,.pdf,.doc,.docx,.odt";
 
 export function AgentRegistrationForm() {
   const [status, setStatus] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function submitPreview(event: FormEvent<HTMLFormElement>) {
+  async function submitApplication(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    event.currentTarget.reset();
-    setStatus("Preview complete. No details or files were sent, uploaded, or saved.");
+    setStatus("");
+    setIsSubmitting(true);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("/api/agent/register", {
+        method: "POST",
+        body: formData
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error ?? "Could not submit the application.");
+
+      form.reset();
+      setStatus(`Application submitted successfully. Reference: ${result.reference}`);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : "Could not submit the application.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
-    <form className={styles.form} onSubmit={submitPreview}>
+    <form className={styles.form} onSubmit={submitApplication}>
       <section className={styles.formSection} aria-labelledby="agency-heading">
         <div className={styles.sectionHeader}>
           <span className={styles.sectionNumber}>01</span>
@@ -136,7 +155,9 @@ export function AgentRegistrationForm() {
         {status && <p className={styles.status} role="status">{status}</p>}
         <div className={styles.submitRow}>
           <p>Fields marked <b>*</b> are required.</p>
-          <button type="submit" className={styles.submitButton}>Submit application <span aria-hidden="true">→</span></button>
+          <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
+            {isSubmitting ? "Submitting..." : "Submit application"} <span aria-hidden="true">→</span>
+          </button>
         </div>
       </section>
     </form>
